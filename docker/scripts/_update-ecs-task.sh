@@ -29,6 +29,11 @@ task_definition=$(aws ecs describe-task-definition \
   --query taskDefinition \
   --output json)
 
+
+task_tags=$(aws ecs list-tags-for-resource \
+  --resource-arn "$(jq -r '.taskDefinitionArn' <<< "$task_definition")" \
+  --output json)
+
 # change image
 # delete stuff like task definition as a new one will  be created
 task_definition=$(jq -c --arg IMAGE "$ECR_IMAGE" '.containerDefinitions[0].image = $IMAGE  
@@ -42,8 +47,12 @@ task_definition=$(jq -c --arg IMAGE "$ECR_IMAGE" '.containerDefinitions[0].image
         .registeredBy
       )' <<< "$task_definition")
 
+
+
+
 new_task_definition=$(aws ecs register-task-definition \
   --cli-input-json "$task_definition" \
+  --tags "$(jq -c '.tags' <<< "$task_tags")" \
   --query 'taskDefinition.taskDefinitionArn' \
   --output text)
 

@@ -1,1 +1,1 @@
-quetzal-transport==3.7.0
+quetzal-transport==3.12.2
