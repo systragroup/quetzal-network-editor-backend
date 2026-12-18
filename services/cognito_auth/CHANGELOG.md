@@ -1,3 +1,6 @@
+## [5.3.1] (2026-12-18)
+* security updates
+
 ## [5.3.0] (2026-08-20)
 ### changes
 * Change RunPayload. pass revision to chose a task-definition to run on ECS

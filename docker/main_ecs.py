@@ -135,6 +135,7 @@ def orchestrator():
 	launcher_arg = kwargs['launcher_arg']
 
 	launcher_arg = json.loads(kwargs['launcher_arg'])
+	# need to pop it. its return from the front but not used
 	training_folder = launcher_arg.pop('training_folder', None)
 
 	metadata = json.loads(kwargs.get('metadata', '{}'))
